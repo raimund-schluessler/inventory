@@ -602,6 +602,24 @@ const actions = {
 		})
 	},
 
+	/**
+	 * Creates a single item and returns it. In contrast to `createItems`
+	 * this action waits for the server response and rejects on error, so
+	 * that the caller can react to a successful or failed creation.
+	 *
+	 * @param {object} context The store context
+	 * @param {Item} item The item to create
+	 * @return {Promise<Item>} The created item
+	 */
+	async createItem(context, item) {
+		const response = await Axios.post(generateUrl('apps/inventory/api/v1/item/add'), { item: item.response })
+		item.response = response.data
+		item.updateItem()
+		item.syncStatus = new SyncStatus('success', 'Successfully created the item.')
+		context.commit('addItem', item)
+		return item
+	},
+
 	async getItemById({ commit }, itemID) {
 		commit('setLoadingItem', true)
 		try {
