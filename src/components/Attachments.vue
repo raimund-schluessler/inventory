@@ -129,7 +129,7 @@ License along with this library.  If not, see <http://www.gnu.org/licenses/>.
 					<NcButton @click="overrideAttachment">
 						{{ t('inventory', 'Overwrite file') }}
 					</NcButton>
-					<NcButton type="primary" @click="modalShow=false">
+					<NcButton variant="primary" @click="modalShow=false">
 						{{ t('inventory', 'Keep existing file') }}
 					</NcButton>
 				</div>
