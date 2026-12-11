@@ -248,6 +248,7 @@ build/
 coverage
 coverage_php
 .phpunit.result.cache
+.phpunit.cache
 
 .php-cs-fixer.cache
 

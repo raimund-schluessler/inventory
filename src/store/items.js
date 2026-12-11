@@ -586,8 +586,8 @@ const actions = {
 
 	async createItems(context, items) {
 		const queue = new PQueue({ concurrency: 5 })
-		items.forEach(async (item) => {
-			await queue.add(async () => {
+		items.forEach((item) => {
+			queue.add(async () => {
 				try {
 					item.syncStatus = new SyncStatus('sync', 'Creating the item.')
 					const response = await Axios.post(generateUrl('apps/inventory/api/v1/item/add'), { item: item.response })
@@ -600,6 +600,27 @@ const actions = {
 				}
 			})
 		})
+		// Wait for all items to be created or failed on the server, so that
+		// the caller can rely on the sync status of the items afterwards
+		await queue.onIdle()
+	},
+
+	/**
+	 * Creates a single item and returns it. In contrast to `createItems`
+	 * this action waits for the server response and rejects on error, so
+	 * that the caller can react to a successful or failed creation.
+	 *
+	 * @param {object} context The store context
+	 * @param {Item} item The item to create
+	 * @return {Promise<Item>} The created item
+	 */
+	async createItem(context, item) {
+		const response = await Axios.post(generateUrl('apps/inventory/api/v1/item/add'), { item: item.response })
+		item.response = response.data
+		item.updateItem()
+		item.syncStatus = new SyncStatus('success', 'Successfully created the item.')
+		context.commit('addItem', item)
+		return item
 	},
 
 	async getItemById({ commit }, itemID) {

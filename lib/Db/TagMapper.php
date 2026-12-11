@@ -82,7 +82,7 @@ class TagMapper extends QBMapper {
 		}
 	}
 
-	public function add(string $name, string $uid, int $parentID = null) {
+	public function add(string $name, string $uid, ?int $parentID = null) {
 		$tag = new Tag();
 		$tag->setName($name);
 		$tag->setUid($uid);
