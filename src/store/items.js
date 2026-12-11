@@ -586,8 +586,8 @@ const actions = {
 
 	async createItems(context, items) {
 		const queue = new PQueue({ concurrency: 5 })
-		items.forEach(async (item) => {
-			await queue.add(async () => {
+		items.forEach((item) => {
+			queue.add(async () => {
 				try {
 					item.syncStatus = new SyncStatus('sync', 'Creating the item.')
 					const response = await Axios.post(generateUrl('apps/inventory/api/v1/item/add'), { item: item.response })
@@ -600,6 +600,9 @@ const actions = {
 				}
 			})
 		})
+		// Wait for all items to be created or failed on the server, so that
+		// the caller can rely on the sync status of the items afterwards
+		await queue.onIdle()
 	},
 
 	/**

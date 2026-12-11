@@ -264,6 +264,7 @@ export default {
 			// CSV tab
 			rawInput: '',
 			enlisted: false,
+			enlisting: false,
 			items: [],
 			fields: [
 				'name',
@@ -339,7 +340,7 @@ export default {
 		},
 
 		canEnlist() {
-			return !this.enlisted && this.items.length
+			return !this.enlisted && !this.enlisting && this.items.length
 		},
 	},
 	watch: {
@@ -555,7 +556,12 @@ export default {
 		},
 
 		async enlist() {
-			await this.createItems(this.items)
+			this.enlisting = true
+			try {
+				await this.createItems(this.items)
+			} finally {
+				this.enlisting = false
+			}
 			this.enlisted = true
 		},
 	},
