@@ -261,7 +261,7 @@ class AttachmentStorage {
 	 * @return Array
 	 * @throws \Exception
 	 */
-	public function listFiles(int $itemID, int $instanceID = null) {
+	public function listFiles(int $itemID, ?int $instanceID = null) {
 		$files = [];
 		try {
 			if (!$instanceID) {

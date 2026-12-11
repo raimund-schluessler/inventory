@@ -28,11 +28,10 @@ namespace OCA\Inventory\Db;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IDBConnection;
 use OCP\Server;
+use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 
-/**
- * @group DB
- */
+#[Group('DB')]
 class ItemrelationMapperTest extends TestCase {
 	/** @var IDBConnection */
 	private $dbConnection;

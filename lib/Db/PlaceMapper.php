@@ -82,7 +82,7 @@ class PlaceMapper extends QBMapper {
 		return $this->findEntities($qb);
 	}
 
-	public function add(string $name, string $path, string $uid, int $parentId = null) {
+	public function add(string $name, string $path, string $uid, ?int $parentId = null) {
 		$place = new Place();
 		$place->setName($name);
 		$place->setPath($path);

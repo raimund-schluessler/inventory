@@ -27,11 +27,10 @@ namespace OCA\Inventory\Db;
 
 use OCP\IDBConnection;
 use OCP\Server;
+use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 
-/**
- * @group DB
- */
+#[Group('DB')]
 class ItemMapperTest extends TestCase {
 	/** @var IDBConnection */
 	private $dbConnection;
