@@ -94,12 +94,11 @@ License along with this library.  If not, see <http://www.gnu.org/licenses/>.
 							<div v-if="instanceProperty.key === 'place'">
 								{{ getInstanceProperty(instance, instanceProperty) }}
 							</div>
-							<NcDateTimePicker v-else-if="instanceProperty.key === 'date'"
-								append-to-body
-								:value="new Date(editedInstance.date)"
-								format="YYYY-MM-DD"
+							<input v-else-if="instanceProperty.key === 'date'"
+								v-model="editedInstance.date"
 								type="date"
-								@change="setDate" />
+								name="date"
+								form="edit_instance">
 							<input v-else
 								v-model="editedInstance[instanceProperty.key]"
 								type="text"
@@ -236,7 +235,6 @@ import { translate as t } from '@nextcloud/l10n'
 import {
 	NcActions,
 	NcActionButton,
-	NcDateTimePicker,
 } from '@nextcloud/vue'
 
 import Check from 'vue-material-design-icons/Check.vue'
@@ -246,7 +244,6 @@ import Plus from 'vue-material-design-icons/Plus.vue'
 import Qrcode from 'vue-material-design-icons/Qrcode.vue'
 import QrcodeScan from 'vue-material-design-icons/QrcodeScan.vue'
 
-import { formatISO } from 'date-fns'
 import { vOnClickOutside as ClickOutside } from '@vueuse/components'
 import { mapActions, mapGetters } from 'vuex'
 
@@ -254,7 +251,6 @@ export default {
 	components: {
 		NcActions,
 		NcActionButton,
-		NcDateTimePicker,
 		Attachments,
 		QrScanModal,
 		Check,
@@ -328,9 +324,6 @@ export default {
 
 		instanceActive(instance) {
 			return +instance.id === +this.instanceId
-		},
-		setDate(date) {
-			this.editedInstance.date = formatISO(date, { representation: 'date' })
 		},
 		/**
 		 * Checks that the new UUID is valid and not already used for this instance.
