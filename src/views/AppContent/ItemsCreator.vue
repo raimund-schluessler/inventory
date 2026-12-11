@@ -20,149 +20,162 @@ License along with this library.  If not, see <http://www.gnu.org/licenses/>.
 -->
 
 <template>
-	<div class="items-creator">
-		<h2 class="items-creator__title">
-			{{ t('inventory', 'Add items') }}
-		</h2>
-		<div class="items-creator__tabs" role="tablist">
-			<button v-for="tab in tabs"
-				:id="`items-creator-tab-${tab.id}`"
-				:key="tab.id"
-				:aria-controls="`items-creator-pane-${tab.id}`"
-				:aria-selected="activeTab === tab.id"
-				class="items-creator__tab"
-				:class="{ 'items-creator__tab--active': activeTab === tab.id }"
-				role="tab"
-				type="button"
-				@click="activeTab = tab.id">
-				{{ tab.name }}
-			</button>
+	<div>
+		<div id="controls">
+			<NcBreadcrumbs>
+				<NcBreadcrumb v-for="(crumb, index) in breadcrumbs"
+					:key="crumb.path"
+					:name="crumb.name"
+					:to="crumb.path">
+					<template v-if="index === 0" #icon>
+						<component :is="breadcrumbIcon"
+							:size="20" />
+					</template>
+				</NcBreadcrumb>
+				<NcBreadcrumb :name="t('inventory', 'Add items')" />
+			</NcBreadcrumbs>
 		</div>
-		<!-- Single item form -->
-		<div v-show="activeTab === 'form'"
-			id="items-creator-pane-form"
-			aria-labelledby="items-creator-tab-form"
-			class="items-creator__pane"
-			role="tabpanel">
-			<form class="items-creator__form" @submit.prevent="addItem">
-				<fieldset class="items-creator__fieldset">
-					<legend class="items-creator__legend">
-						{{ t('inventory', 'Item') }}
-					</legend>
-					<div class="items-creator__grid">
-						<NcInputField ref="nameField"
-							v-model="item.name"
-							:error="!!nameError"
-							:helper-text="nameError"
-							:label="t('inventory', 'Name')"
-							maxlength="100" />
-						<NcInputField v-model="item.maker"
-							:label="t('inventory', 'Maker')"
-							maxlength="100" />
-						<NcInputField v-model="item.itemNumber"
-							:label="t('inventory', 'Item number')" />
-						<NcInputField v-model="item.gtin"
-							:error="!!gtinError"
-							:helper-text="gtinError"
-							:label="t('inventory', 'GTIN')"
-							maxlength="13" />
-						<NcInputField v-model="item.link"
-							class="items-creator__field--full"
-							:label="t('inventory', 'Link')"
-							maxlength="255" />
-						<NcTextArea v-model="item.description"
-							class="items-creator__field--full"
-							:label="t('inventory', 'Description')" />
-						<NcTextArea v-model="item.details"
-							class="items-creator__field--full"
-							:label="t('inventory', 'Details')" />
-						<NcTextArea v-model="item.comment"
-							class="items-creator__field--full"
-							:label="t('inventory', 'Comment')" />
-						<div class="items-creator__field items-creator__field--full items-creator__field--stacked">
-							<span class="items-creator__field-label">
-								{{ t('inventory', 'Tags') }}
-							</span>
-							<NcSelect :model-value="item.tags"
-								:close-on-select="false"
-								:multiple="true"
-								label="name"
-								:options="tagsAvailable"
-								:placeholder="t('inventory', 'Select tags')"
-								taggable
-								:tag-placeholder="t('inventory', 'Add this as a new tag')"
-								@update:model-value="setTags">
-								<template #no-options>
-									{{ t('inventory', 'No tag available. Create one!') }}
-								</template>
-							</NcSelect>
+		<div class="items-creator">
+			<div class="items-creator__tabs" role="tablist">
+				<button v-for="tab in tabs"
+					:id="`items-creator-tab-${tab.id}`"
+					:key="tab.id"
+					:aria-controls="`items-creator-pane-${tab.id}`"
+					:aria-selected="activeTab === tab.id"
+					class="items-creator__tab"
+					:class="{ 'items-creator__tab--active': activeTab === tab.id }"
+					role="tab"
+					type="button"
+					@click="activeTab = tab.id">
+					{{ tab.name }}
+				</button>
+			</div>
+			<!-- Single item form -->
+			<div v-show="activeTab === 'form'"
+				id="items-creator-pane-form"
+				aria-labelledby="items-creator-tab-form"
+				class="items-creator__pane"
+				role="tabpanel">
+				<form class="items-creator__form" @submit.prevent="addItem">
+					<fieldset class="items-creator__fieldset">
+						<legend class="items-creator__legend">
+							{{ t('inventory', 'Item') }}
+						</legend>
+						<div class="items-creator__grid">
+							<NcInputField ref="nameField"
+								v-model="item.name"
+								:error="!!nameError"
+								:helper-text="nameError"
+								:label="t('inventory', 'Name')"
+								maxlength="100" />
+							<NcInputField v-model="item.maker"
+								:label="t('inventory', 'Maker')"
+								maxlength="100" />
+							<NcInputField v-model="item.itemNumber"
+								:label="t('inventory', 'Item number')" />
+							<NcInputField v-model="item.gtin"
+								:error="!!gtinError"
+								:helper-text="gtinError"
+								:label="t('inventory', 'GTIN')"
+								maxlength="13" />
+							<NcInputField v-model="item.link"
+								class="items-creator__field--full"
+								:label="t('inventory', 'Link')"
+								maxlength="255" />
+							<NcTextArea v-model="item.description"
+								class="items-creator__field--full"
+								:label="t('inventory', 'Description')" />
+							<NcTextArea v-model="item.details"
+								class="items-creator__field--full"
+								:label="t('inventory', 'Details')" />
+							<NcTextArea v-model="item.comment"
+								class="items-creator__field--full"
+								:label="t('inventory', 'Comment')" />
+							<div class="items-creator__field items-creator__field--full items-creator__field--stacked">
+								<span class="items-creator__field-label">
+									{{ t('inventory', 'Tags') }}
+								</span>
+								<NcSelect :model-value="item.tags"
+									:close-on-select="false"
+									:multiple="true"
+									label="name"
+									:options="tagsAvailable"
+									:placeholder="t('inventory', 'Select tags')"
+									taggable
+									:tag-placeholder="t('inventory', 'Add this as a new tag')"
+									@update:model-value="setTags">
+									<template #no-options>
+										{{ t('inventory', 'No tag available. Create one!') }}
+									</template>
+								</NcSelect>
+							</div>
 						</div>
+					</fieldset>
+					<fieldset class="items-creator__fieldset">
+						<legend class="items-creator__legend">
+							{{ t('inventory', 'Instance (optional)') }}
+						</legend>
+						<div class="items-creator__grid">
+							<NcInputField v-model="instance.place"
+								:label="t('inventory', 'Place')" />
+							<NcInputField v-model="instance.price"
+								:label="t('inventory', 'Price')" />
+							<NcInputField v-model="instance.count"
+								:label="t('inventory', 'Count')"
+								type="number" />
+							<NcInputField v-model="instance.available"
+								:label="t('inventory', 'Available')"
+								type="number" />
+							<NcInputField v-model="instance.vendor"
+								:label="t('inventory', 'Vendor')" />
+							<NcInputField v-model="instance.date"
+								:label="t('inventory', 'Date')"
+								type="date" />
+							<NcTextArea v-model="instance.comment"
+								class="items-creator__field--full"
+								:label="t('inventory', 'Comment')" />
+						</div>
+					</fieldset>
+					<div class="items-creator__actions">
+						<NcButton :disabled="!canAdd"
+							type="submit"
+							variant="primary">
+							<template #icon>
+								<Plus :size="20" />
+							</template>
+							{{ t('inventory', 'Add item') }}
+						</NcButton>
 					</div>
-				</fieldset>
-				<fieldset class="items-creator__fieldset">
-					<legend class="items-creator__legend">
-						{{ t('inventory', 'Instance (optional)') }}
-					</legend>
-					<div class="items-creator__grid">
-						<NcInputField v-model="instance.place"
-							:label="t('inventory', 'Place')" />
-						<NcInputField v-model="instance.price"
-							:label="t('inventory', 'Price')" />
-						<NcInputField v-model="instance.count"
-							:label="t('inventory', 'Count')"
-							type="number" />
-						<NcInputField v-model="instance.available"
-							:label="t('inventory', 'Available')"
-							type="number" />
-						<NcInputField v-model="instance.vendor"
-							:label="t('inventory', 'Vendor')" />
-						<NcInputField v-model="instance.date"
-							:label="t('inventory', 'Date')"
-							type="date" />
-						<NcTextArea v-model="instance.comment"
-							class="items-creator__field--full"
-							:label="t('inventory', 'Comment')" />
+				</form>
+			</div>
+			<!-- Multiple items via CSV -->
+			<div v-show="activeTab === 'csv'"
+				id="items-creator-pane-csv"
+				aria-labelledby="items-creator-tab-csv"
+				class="items-creator__pane"
+				role="tabpanel">
+				<div class="items-creator__header">
+					{{ t('inventory', 'Add multiple new items (as comma separated list).') }}
+					<br>
+					{{ t('inventory', 'Expects csv with the fields:') }}
+					<span v-for="field in fields" :key="field">
+						&lt;{{ field }}&gt;;
+					</span>
+				</div>
+				<div class="items-creator__csv">
+					<textarea v-model="rawInput" />
+					{{ t('inventory', 'Items:') }}
+					<div>
+						<EntityTable :items="items"
+							:allow-deletion="false" />
 					</div>
-				</fieldset>
-				<div class="items-creator__actions">
-					<NcButton :disabled="!canAdd"
-						type="submit"
-						variant="primary">
+					<NcButton class="button-enlist" :disabled="!canEnlist" @click="enlist">
 						<template #icon>
 							<Plus :size="20" />
 						</template>
-						{{ t('inventory', 'Add item') }}
+						{{ t('inventory', 'Enlist') }}
 					</NcButton>
 				</div>
-			</form>
-		</div>
-		<!-- Multiple items via CSV -->
-		<div v-show="activeTab === 'csv'"
-			id="items-creator-pane-csv"
-			aria-labelledby="items-creator-tab-csv"
-			class="items-creator__pane"
-			role="tabpanel">
-			<div class="items-creator__header">
-				{{ t('inventory', 'Add multiple new items (as comma separated list).') }}
-				<br>
-				{{ t('inventory', 'Expects csv with the fields:') }}
-				<span v-for="field in fields" :key="field">
-					&lt;{{ field }}&gt;;
-				</span>
-			</div>
-			<div class="items-creator__csv">
-				<textarea v-model="rawInput" />
-				{{ t('inventory', 'Items:') }}
-				<div>
-					<EntityTable :items="items"
-						:allow-deletion="false" />
-				</div>
-				<NcButton class="button-enlist" :disabled="!canEnlist" @click="enlist">
-					<template #icon>
-						<Plus :size="20" />
-					</template>
-					{{ t('inventory', 'Enlist') }}
-				</NcButton>
 			</div>
 		</div>
 	</div>
@@ -171,16 +184,21 @@ License along with this library.  If not, see <http://www.gnu.org/licenses/>.
 <script>
 import EntityTable from '../../components/EntityTable/EntityTable.vue'
 import Item from '../../models/item.js'
+import { encodePath } from '../../utils/encodePath.js'
 
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { translate as t } from '@nextcloud/l10n'
 import {
+	NcBreadcrumb,
+	NcBreadcrumbs,
 	NcButton,
 	NcInputField,
 	NcSelect,
 	NcTextArea,
 } from '@nextcloud/vue'
 
+import Folder from 'vue-material-design-icons/Folder.vue'
+import MapMarker from 'vue-material-design-icons/MapMarker.vue'
 import Plus from 'vue-material-design-icons/Plus.vue'
 
 import Papa from 'papaparse'
@@ -189,10 +207,14 @@ import { mapActions, mapGetters } from 'vuex'
 export default {
 	components: {
 		EntityTable,
+		NcBreadcrumb,
+		NcBreadcrumbs,
 		NcButton,
 		NcInputField,
 		NcSelect,
 		NcTextArea,
+		Folder,
+		MapMarker,
 		Plus,
 	},
 	props: {
@@ -268,6 +290,24 @@ export default {
 		...mapGetters({
 			tagsAvailable: 'getSortedTags',
 		}),
+
+		breadcrumbs() {
+			const path = this.path
+			const crumbs = (path === '') ? [] : path.split('/')
+			return [{ name: t('inventory', 'Items'), path: `/${this.collection}/` }].concat(crumbs.map((crumb, i) => {
+				return {
+					name: crumb,
+					path: `/${this.collection}/${encodePath(crumbs.slice(0, i + 1).join('/'))}`,
+				}
+			}))
+		},
+
+		breadcrumbIcon() {
+			if (this.collection === 'places') {
+				return 'MapMarker'
+			}
+			return 'Folder'
+		},
 
 		nameError() {
 			if (this.submitted && this.item.name.trim() === '') {
@@ -525,12 +565,6 @@ export default {
 <style lang="scss" scoped>
 .items-creator {
 	padding: 16px 34px;
-
-	&__title {
-		font-size: 20px;
-		font-weight: bold;
-		margin: 0 0 16px;
-	}
 
 	&__tabs {
 		border-bottom: 2px solid var(--color-border-maxcontrast);
