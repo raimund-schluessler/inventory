@@ -37,6 +37,11 @@ class PageController extends Controller {
 	private $userId;
 
 	/**
+	 * @var IConfig
+	 */
+	private $config;
+
+	/**
 	 * @var IInitialStateService
 	 */
 	private $initialStateService;

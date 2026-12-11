@@ -32,7 +32,7 @@ class AttachmentMapper extends QBMapper {
 		parent::__construct($db, 'invtry_attachments');
 	}
 
-	public function findAll(string $uid, int $itemID, int $instanceID = null, $limit = null, $offset = null) {
+	public function findAll(string $uid, int $itemID, ?int $instanceID = null, $limit = null, $offset = null) {
 		$qb = $this->db->getQueryBuilder();
 
 		$qb->select('*')
@@ -58,7 +58,7 @@ class AttachmentMapper extends QBMapper {
 	}
 
 
-	public function findAttachment(string $uid, int $itemID, int $attachmentID, int $instanceID = null) {
+	public function findAttachment(string $uid, int $itemID, int $attachmentID, ?int $instanceID = null) {
 		$qb = $this->db->getQueryBuilder();
 
 		$qb->select('*')
@@ -89,7 +89,7 @@ class AttachmentMapper extends QBMapper {
 		}
 	}
 
-	public function findByName(string $uid, int $itemID, string $name, int $instanceID = null) {
+	public function findByName(string $uid, int $itemID, string $name, ?int $instanceID = null) {
 		$qb = $this->db->getQueryBuilder();
 
 		$qb->select('*')

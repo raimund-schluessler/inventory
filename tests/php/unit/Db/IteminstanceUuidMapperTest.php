@@ -27,11 +27,10 @@ namespace OCA\Inventory\Db;
 
 use OCP\IDBConnection;
 use OCP\Server;
+use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 
-/**
- * @group DB
- */
+#[Group('DB')]
 class IteminstanceUuidMapperTest extends TestCase {
 	/** @var IDBConnection */
 	private $dbConnection;
@@ -40,7 +39,7 @@ class IteminstanceUuidMapperTest extends TestCase {
 
 	// Data
 	private $iteminstanceUuids;
-	private $iteminstanceUuidById = [];
+	private $iteminstanceUuidsById = [];
 
 	public function setup(): void {
 		parent::setUp();

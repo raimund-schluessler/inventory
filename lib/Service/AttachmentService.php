@@ -99,7 +99,7 @@ class AttachmentService {
 	 * @param int $itemID
 	 * @param int $instanceID
 	 */
-	private function scanItemFolder(int $itemID, int $instanceID = null) {
+	private function scanItemFolder(int $itemID, ?int $instanceID = null) {
 		// Get all files from the item folder
 		$files = $this->attachmentStorage->listFiles($itemID, $instanceID);
 		// Add them to the database if not present already
@@ -163,7 +163,7 @@ class AttachmentService {
 	 * @throws StatusException
 	 * @throws BadRequestException
 	 */
-	public function create($itemID, $data, int $instanceID = null) {
+	public function create($itemID, $data, ?int $instanceID = null) {
 		if (is_numeric($itemID) === false) {
 			throw new BadRequestException('Item id must be a number');
 		}
@@ -210,7 +210,7 @@ class AttachmentService {
 	 * @throws \OCP\AppFramework\Db\MultipleObjectsReturnedException
 	 * @throws BadRequestException
 	 */
-	public function update($itemID, $attachmentID, $data, int $instanceID = null) {
+	public function update($itemID, $attachmentID, $data, ?int $instanceID = null) {
 		if (is_numeric($itemID) === false) {
 			throw new BadRequestException('Item id must be a number');
 		}
@@ -249,7 +249,7 @@ class AttachmentService {
 	 * @throws StatusException
 	 * @throws BadRequestException
 	 */
-	public function link(int $itemID, string $attachmentPath, int $instanceID = null) {
+	public function link(int $itemID, string $attachmentPath, ?int $instanceID = null) {
 		if (is_numeric($itemID) === false) {
 			throw new BadRequestException('Item id must be a number');
 		}
@@ -297,7 +297,7 @@ class AttachmentService {
 	 * @throws StatusException
 	 * @throws BadRequestException
 	 */
-	public function unlink(int $itemID, int $attachmentID, int $instanceID = null, bool $delete = false) {
+	public function unlink(int $itemID, int $attachmentID, ?int $instanceID = null, bool $delete = false) {
 		if (is_numeric($itemID) === false) {
 			throw new BadRequestException('Item id must be a number');
 		}
